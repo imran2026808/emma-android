@@ -641,11 +641,10 @@ User: $promptText")
                 scanner.process(image).addOnSuccessListener { barcodes ->
                     val qrList = barcodes.mapNotNull { it.rawValue }
                     val sb = StringBuilder()
-                    if (qrList.isNotEmpty()) sb.append("QR/Barcodes: ${qrList.joinToString(", ")}
-
-")
-                    sb.append(if (ocrText.isNotEmpty()) "Extracted Text:
-$ocrText" else "No readable text found.")
+                    if (qrList.isNotEmpty()) {
+                        sb.append("QR/Barcodes: ${qrList.joinToString(", ")}\n")
+                    }
+                    sb.append(if (ocrText.isNotEmpty()) "Extracted Text:\n$ocrText" else "No readable text found.")
                     tvScanOutput.text = sb.toString()
                     lastAiReply = sb.toString()
                 }
