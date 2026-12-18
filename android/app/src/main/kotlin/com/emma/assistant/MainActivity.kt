@@ -340,8 +340,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         findViewById<Button>(R.id.btnChatSaveMem).setOnClickListener {
             if (lastAiReply.isNotEmpty()) {
                 val prev = prefs.getString("memories", "") ?: ""
-                val updated = "• $lastAiReply
-$prev".trim()
+                val updated = "• $lastAiReply\n$prev".trim()
                 prefs.edit().putString("memories", updated).apply()
                 tvMemoriesList.text = updated
                 Toast.makeText(this, "Saved to Emma Memories", Toast.LENGTH_SHORT).show()
@@ -576,8 +575,7 @@ $prev".trim()
                     "contents", JSONArray().put(
                         JSONObject().put(
                             "parts", JSONArray().put(
-                                JSONObject().put("text", "$sysPrompt
-User: $promptText")
+                                JSONObject().put("text", "$sysPrompt\nUser: $promptText")
                             )
                         )
                     )
@@ -700,9 +698,7 @@ User: $promptText")
     }
 
     private fun appendChat(line: String) {
-        tvChatHistory.append("
-
-$line")
+        tvChatHistory.append("\n\n$line")
     }
 
     override fun onDestroy() {
